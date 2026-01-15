@@ -1,0 +1,137 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Base colors */
+  --background: 0 0% 100%;
+  --foreground: 240 10% 3.9%;
+  --muted: 240 5% 96%;
+  --muted-foreground: 240 3.8% 46.1%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 240 10% 3.9%;
+  --card: 0 0% 100%;
+  --card-foreground: 240 10% 3.9%;
+  --border: 240 5.9% 90%;
+  --input: 240 5.9% 90%;
+  
+  /* Blue-purple theme */
+  --primary: 260 84% 50%; /* Vibrant purple */
+  --primary-foreground: 0 0% 100%;
+  --secondary: 215 90% 54%; /* Bright blue */
+  --secondary-foreground: 0 0% 100%;
+  --accent: 280 75% 60%; /* Soft violet */
+  --accent-foreground: 0 0% 100%;
+  
+  /* System colors */
+  --destructive: 0 84.2% 60.2%;
+  --destructive-foreground: 0 0% 98%;
+  --success: 142 71% 45%;
+  --success-foreground: 0 0% 100%;
+  --warning: 38 92% 50%;
+  --warning-foreground: 0 0% 100%;
+  --info: 214 100% 60%;
+  --info-foreground: 0 0% 100%;
+  
+  /* Styling */
+  --ring: 260 84% 50%;
+  --radius: 0.75rem;
+}
+
+.dark {
+  /* Base colors for dark mode */
+  --background: 240 10% 3.9%;
+  --foreground: 0 0% 98%;
+  --muted: 240 3.7% 15.9%;
+  --muted-foreground: 240 5% 64.9%;
+  --popover: 240 10% 3.9%;
+  --popover-foreground: 0 0% 98%;
+  --card: 240 10% 3.9%;
+  --card-foreground: 0 0% 98%;
+  --border: 240 3.7% 15.9%;
+  --input: 240 3.7% 15.9%;
+  
+  /* Blue-purple theme for dark mode */
+  --primary: 260 84% 60%; /* Slightly brighter purple for dark mode */
+  --primary-foreground: 0 0% 100%;
+  --secondary: 215 90% 64%; /* Brighter blue for dark mode */
+  --secondary-foreground: 0 0% 100%;
+  --accent: 280 75% 70%; /* Brighter violet for dark mode */
+  --accent-foreground: 0 0% 100%;
+  
+  /* System colors for dark mode */
+  --destructive: 0 62.8% 50%;
+  --destructive-foreground: 0 0% 98%;
+  --success: 142 71% 50%;
+  --success-foreground: 0 0% 100%;
+  --warning: 38 92% 50%;
+  --warning-foreground: 0 0% 100%;
+  --info: 214 100% 60%;
+  --info-foreground: 0 0% 100%;
+  
+  /* Styling for dark mode */
+  --ring: 260 84% 60%;
+  --radius: 0.75rem;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply font-sans antialiased bg-background text-foreground;
+  }
+}
+
+/* Custom utilities for AutoOutreach */
+@layer components {
+  /* Gradient text */
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-primary to-secondary;
+  }
+  
+  /* Card with soft shadow */
+  .card-shadow {
+    @apply shadow-lg hover:shadow-xl transition-shadow duration-300;
+  }
+  
+  /* Rounded elements */
+  .rounded-custom {
+    @apply rounded-lg;
+  }
+  
+  /* Gradient buttons */
+  .btn-gradient {
+    @apply bg-gradient-to-r from-primary to-secondary text-white hover:opacity-90 transition-all;
+  }
+  
+  /* Task status badges */
+  .badge-pending {
+    @apply bg-warning/20 text-warning font-medium px-2 py-1 rounded text-xs;
+  }
+  
+  .badge-completed {
+    @apply bg-success/20 text-success font-medium px-2 py-1 rounded text-xs;
+  }
+  
+  .badge-in-progress {
+    @apply bg-info/20 text-info font-medium px-2 py-1 rounded text-xs;
+  }
+  
+  /* Dashboard stat card */
+  .stat-card {
+    @apply bg-white dark:bg-card p-6 rounded-xl card-shadow;
+  }
+  
+  /* Page section */
+  .page-section {
+    @apply py-8;
+  }
+  
+  /* Section heading */
+  .section-heading {
+    @apply text-2xl font-bold mb-6;
+  }
+}
+
